@@ -41,7 +41,7 @@ h2, h3 {
 
 img {
     border-radius: 12px;
-    max-width: 100%;
+    max-width: 50%;
 }
 
 img:hover {
