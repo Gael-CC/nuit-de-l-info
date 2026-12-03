@@ -40,3 +40,20 @@ li{
 aside li{
     flex-basis: 100%;
 }
+button{
+    width: 20vw;
+    height: 20vh;
+    color: white;
+    background-color: #0b1f3a;
+    border-radius: 15px;
+    font-size: 1.25rem;
+}
+.bouton{
+    margin-top: 100px;
+    margin-bottom: 50px;
+    display: flex;
+    justify-content: center;
+}
+p{
+    font-size: 1.25rem;
+}
