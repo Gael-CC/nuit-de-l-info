@@ -17,19 +17,30 @@ footer>ul{
 body{
     display: flex;
     flex-wrap: wrap;
+    align-content: flex-start;
 }
-footer,header{
-    flex-basis: 100%;
+
+header, footer {
+    width: 100%;
+    box-sizing: border-box;
 }
-main{
-    flex-basis: 60%;
-    flex-grow: 1;
+
+main {
+    width: 65%;
     margin: 20px;
+    box-sizing: border-box;
 }
-aside{
-    flex-basis: 30%;
+
+aside {
+    width: 25%;
     margin: 20px;
+    box-sizing: border-box;
 }
+
+main, aside {
+    flex-shrink: 0;
+}
+
 li{
     display: flex;
     flex-grow: 1;
@@ -38,8 +49,41 @@ li{
     align-items: center;
     justify-content: center;
 }
-aside li{
-    flex-basis: 100%;
+
+aside {
+    flex: 1;
+    min-width: 220px;
+    margin: 20px;
 }
 
+.contenu-principal {
+    display: flex;
+    align-items: flex-start;
+    width: 100%;
+    gap: 25px;
+    padding: 20px;
+    box-sizing: border-box;
+}
 
+.contenu-principal main {
+    flex: 2;
+    width: auto;
+    min-width: 0;
+}
+
+.contenu-principal aside {
+    flex: 1;
+    width: auto;
+    min-width: 220px;
+}
+
+@media screen and (max-width: 750px) {
+    .contenu-principal {
+        flex-direction: column;
+    }
+
+    .contenu-principal main,
+    .contenu-principal aside {
+        width: 100%;
+    }
+}
