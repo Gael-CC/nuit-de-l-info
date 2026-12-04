@@ -86,5 +86,11 @@ footer .copyright {
     display: block;
 }
 
-
+.bouton>a{
+    border: solid black 3px;
+    border-radius: 15px;
+    padding: 1em;
+    color: white;
+    background-color: #0b1f3a;
+}
 
