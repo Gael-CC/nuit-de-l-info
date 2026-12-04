@@ -64,7 +64,6 @@ class Personnage{
     }
 
     interaction(){
-        console.log(String(this.posX)+","+String(this.posY))
         if (String(this.posX)+","+String(this.posY) in points){
             window.location.href = points[String(this.posX)+","+String(this.posY)]
         }
@@ -131,9 +130,6 @@ let plan =    [[1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,
                [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1]];
              
 const labyrinthe = new Labyrinthe(plan.length, plan[0].length, plan);
-
-console.log(plan.length)
-console.log(plan[0].length)
 
 canvas.height = Math.trunc(Math.min(height, width)/labyrinthe.nbTiles)*labyrinthe.nbTiles;
 canvas.width = Math.trunc(Math.min(height, width)/labyrinthe.nbTiles)*labyrinthe.nbTiles;
@@ -299,7 +295,7 @@ let points = {"14,12" : "../html/iphone.html",
               "29,31" : "../html/processeur.html",
               "43,16" : "../html/Antimatière.html",
               "42,21" : "../html/univers_parallèles.html",
-              "37,0"  : "../html/temp.html",}
+              "37,0"  : "../html/controle.html",}
 
 let personnage =new Personnage(1, 1, srcPerso);
 
