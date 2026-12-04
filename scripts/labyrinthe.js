@@ -238,49 +238,49 @@ function initialisation(){
             labyrinthe.x = 14
             labyrinthe.y = 12
         }
-    }else if (origin == "bitcoin"){
+    }else if (origine == "bitcoin"){
         personnage.posX = 17
         personnage.posY = 14
         if (!afficherMap){
             labyrinthe.x = 17
             labyrinthe.y = 14
         }
-    }else if (origin == "Trounoir"){
+    }else if (origine == "Trounoir"){
         personnage.posX = 15
         personnage.posY = 28
         if (!afficherMap){
             labyrinthe.x = 15
             labyrinthe.y = 28
         }
-    }else if (origin == "IA"){
+    }else if (origine == "IA"){
         personnage.posX = 7
         personnage.posY = 29
         if (!afficherMap){
             labyrinthe.x = 7
             labyrinthe.y = 29
         }
-    }else if (origin == "ordimatiere"){
+    }else if (origine == "ordimatiere"){
         personnage.posX = 14
         personnage.posY = 42
         if (!afficherMap){
             labyrinthe.x = 14
             labyrinthe.y = 42
         }
-    }else if (origin == "processeur"){
+    }else if (origine == "processeur"){
         personnage.posX = 29
         personnage.posY = 31
         if (!afficherMap){
             labyrinthe.x = 29
             labyrinthe.y = 31
         }
-    }else if (origin == "Antimatière"){
+    }else if (origine == "Antimatière"){
         personnage.posX = 43
         personnage.posY = 16
         if (!afficherMap){
             labyrinthe.x = 43
             labyrinthe.y = 16
         }
-    }else if (origin == "univers_parallèles"){
+    }else if (origine == "univers_parallèles"){
         personnage.posX = 42
         personnage.posY = 21
         if (!afficherMap){
