@@ -1,0 +1,51 @@
+html {
+  min-height: 100%;
+}
+header{
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: center;
+}
+header>img{
+    height: 3em;
+    margin: 20px;
+}
+footer>ul{
+    display:flex;
+    justify-content: space-between;
+}
+body{
+    display: flex;
+    flex-wrap: wrap;
+    align-content: flex-start;
+}
+
+header, footer {
+    width: 100%;
+    box-sizing: border-box;
+}
+
+main {
+    text-align:center;
+    margin: 20px;
+    box-sizing: border-box;
+}
+
+aside {
+    width: 25%;
+    margin: 20px;
+    box-sizing: border-box;
+}
+
+main, aside {
+    flex-shrink: 0;
+}
+
+li{
+    display: flex;
+    flex-grow: 1;
+}
+li{
+    align-items: center;
+    justify-content: center;
+}

@@ -4,10 +4,11 @@ html {
 header{
     display: flex;
     flex-wrap: nowrap;
-    align-items: center;
+    
 }
 header>img{
     flex-basis: 100%;
+    width: 100vw;
 }
 footer{
     display:flex;
