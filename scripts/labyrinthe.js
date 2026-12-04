@@ -3,15 +3,15 @@ const origine = params.get("origine");
 const canvas = document.getElementById("labyrinthe");
 let dessin = canvas.getContext("2d");
 
-const srcMurs = "../assets/murs.jpg";
-const srcSol = "../assets/sol.jpeg";
-const srcPerso = "../assets/personnage.jpeg"
-const srcEvenement = "../assets/pupitre.png"
+const srcMurs = "../Images/brique.png";
+const srcSol = "../Images/sol.png";
+const srcPerso = "../Images/visiteur.svg"
+const srcEvenement = "../Images/point.png"
 
 let height = window.innerHeight-15;
 let width = window.innerWidth-15;
 let nbTiles = 8;
-let afficherMap = true;
+let afficherMap = false;
 canvas.style.backgroundColor = "gray";
 
 class Personnage{
@@ -148,7 +148,7 @@ function creerImages(plan){
             } else if (element == 0){
                 planImages[planImages.length-1].push(NouvelleImage(srcSol))
             }else{
-                planImages[planImages.length-1].push(NouvelleImage(srcEvenement))
+                planImages[planImages.length-1].push([NouvelleImage(srcSol), NouvelleImage(srcEvenement)])
             }
         });
     });
@@ -178,9 +178,21 @@ function AfficherSol(labyrinthe, dessin, scale, nbTiles, personnage){
         compteurX = 0;
         ligne.forEach(image =>{
             if (afficherMap){
+                if (Array.isArray(image)){
+                    image.forEach(img =>{
+                        PlacerImage(img, compteurX*scale, compteurY*scale, scale, dessin)
+                    })
+                }else{
                 PlacerImage(image, compteurX*scale, compteurY*scale, scale, dessin)
+                }
             }else{
-                PlacerImage(image, (compteurX-personnage.posX + centre)*scale, (compteurY-personnage.posY + centre)*scale, scale, dessin)
+                if (Array.isArray(image)){
+                    image.forEach(img =>{
+                        PlacerImage(img, (compteurX-personnage.posX + centre)*scale, (compteurY-personnage.posY + centre)*scale, scale, dessin)
+                    })
+                }else{
+                    PlacerImage(image, (compteurX-personnage.posX + centre)*scale, (compteurY-personnage.posY + centre)*scale, scale, dessin)
+                }
             }
             compteurX++
         })
@@ -219,12 +231,61 @@ function update(){
 }
 
 function initialisation(){
-    if (origine == "page_type"){
-        personnage.posX = 3
-        personnage.posY = 3
+    if (origine == "iphone"){
+        personnage.posX = 14
+        personnage.posY = 12
         if (!afficherMap){
-            labyrinthe.x = 2
-            labyrinthe.y = 2
+            labyrinthe.x = 14
+            labyrinthe.y = 12
+        }
+    }else if (origin == "bitcoin"){
+        personnage.posX = 17
+        personnage.posY = 14
+        if (!afficherMap){
+            labyrinthe.x = 17
+            labyrinthe.y = 14
+        }
+    }else if (origin == "Trounoir"){
+        personnage.posX = 15
+        personnage.posY = 28
+        if (!afficherMap){
+            labyrinthe.x = 15
+            labyrinthe.y = 28
+        }
+    }else if (origin == "IA"){
+        personnage.posX = 7
+        personnage.posY = 29
+        if (!afficherMap){
+            labyrinthe.x = 7
+            labyrinthe.y = 29
+        }
+    }else if (origin == "ordimatiere"){
+        personnage.posX = 14
+        personnage.posY = 42
+        if (!afficherMap){
+            labyrinthe.x = 14
+            labyrinthe.y = 42
+        }
+    }else if (origin == "processeur"){
+        personnage.posX = 29
+        personnage.posY = 31
+        if (!afficherMap){
+            labyrinthe.x = 29
+            labyrinthe.y = 31
+        }
+    }else if (origin == "Antimatière"){
+        personnage.posX = 43
+        personnage.posY = 16
+        if (!afficherMap){
+            labyrinthe.x = 43
+            labyrinthe.y = 16
+        }
+    }else if (origin == "univers_parallèles"){
+        personnage.posX = 37
+        personnage.posY = 0
+        if (!afficherMap){
+            labyrinthe.x = 37
+            labyrinthe.y = 0
         }
     }
     requestAnimationFrame(update);
